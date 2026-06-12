@@ -4,7 +4,7 @@
 > Đây là tài liệu thông tin triển khai (Deployment Information) cho hệ thống AI Food Agent. Hãy thay đổi URL và khóa API dưới đây cho khớp với thông tin dự án thực tế của bạn khi bạn deploy lên môi trường cá nhân.
 
 ## Public URL
-https://yumi-food-agent.up.railway.app
+https://food-recommended-agent-production.up.railway.app
 
 ## Platform
 Railway
@@ -14,7 +14,7 @@ Railway
 ### 1. Health Check (Liveness Probe)
 Kiểm tra xem hệ thống đã khởi chạy và phản hồi thành công hay chưa.
 ```bash
-curl https://yumi-food-agent.up.railway.app/health
+curl https://food-recommended-agent-production.up.railway.app/health
 ```
 **Expected Response:**
 ```json
@@ -32,7 +32,7 @@ curl https://yumi-food-agent.up.railway.app/health
 ### 2. Readiness Check
 Kiểm tra xem Agent đã sẵn sàng nhận kết nối hay chưa (kiểm tra các kết nối DB/Redis).
 ```bash
-curl https://yumi-food-agent.up.railway.app/ready
+curl https://food-recommended-agent-production.up.railway.app/ready
 ```
 **Expected Response:**
 ```json
@@ -44,7 +44,7 @@ curl https://yumi-food-agent.up.railway.app/ready
 ### 3. API Test (With Authentication)
 Kiểm tra endpoint hỏi đáp chính của Agent bằng cách truyền API Key qua header.
 ```bash
-curl -X POST https://yumi-food-agent.up.railway.app/api/chat \
+curl -X POST https://food-recommended-agent-production.up.railway.app/api/chat \
   -H "Content-Type: application/json" \
   -d '{
     "message": "Trưa nay ăn gì ở Hà Nội tầm 50k hả Yumi?",
@@ -54,7 +54,7 @@ curl -X POST https://yumi-food-agent.up.railway.app/api/chat \
 ```
 *(Nếu endpoint chính yêu cầu API Key dạng X-API-Key đối với phiên bản hoàn chỉnh ở cổng gateway)*:
 ```bash
-curl -X POST https://yumi-food-agent.up.railway.app/ask \
+curl -X POST https://food-recommended-agent-production.up.railway.app/ask \
   -H "X-API-Key: agent-secret-key-prod" \
   -H "Content-Type: application/json" \
   -d '{"question": "Trưa nay ăn gì ngon ở Gia Lâm dưới 50k?"}'
